@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product Manager</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #999; padding: 6px 8px; text-align: left;}
+    th { cursor: pointer; background:#f2f2f2; }
+    .controls { margin: 12px 0; }
+    input[type="number"] { width: 100px; }
+  </style>
+</head>
+<body onload="init()">
+
+  <h2>Product Manager</h2>
+
+  <section class="controls">
+    <h3>Add / Update Product</h3>
+    <div class="form-grid">
+      <div>
+        <label for="prodId">ID</label>
+        <input type="number" id="prodId" readonly placeholder="auto">
+      </div>
+      <div>
+        <label for="prodName">Name</label>
+        <input type="text" id="prodName" placeholder="Product name">
+      </div>
+      <div>
+        <label for="prodPrice">Price</label>
+        <input type="number" id="prodPrice" step="0.01" placeholder="0.00">
+      </div>
+      <div>
+        <label for="prodRating">Rating</label>
+        <input type="number" id="prodRating" step="0.1" min="0" max="5" placeholder="0.0">
+      </div>
+      <div style="grid-column:1 / -1">
+        <label for="prodCategory">Category</label>
+        <input type="text" id="prodCategory" placeholder="e.g. Electronics">
+      </div>
+      <div style="grid-column:1 / -1; margin-top:6px">
+        <button class="btn-primary" onclick="addProduct()">Add</button>
+        <button class="btn-secondary" onclick="updateProduct()">Update</button>
+        <button class="btn-secondary" onclick="clearForm()">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <h3>Filters</h3>
+    <div class="form-grid">
+      <div>
+        <label for="searchName">Name</label>
+        <input type="text" id="searchName" oninput="render()" placeholder="search by name">
+      </div>
+      <div>
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory" onchange="render()">
+          <option value="">All</option>
+          <option>Electronics</option>
+          <option>Home</option>
+          <option>Clothing</option>
+          <option>Books</option>
+        </select>
+      </div>
+      <div>
+        <label for="minPrice">Min Price</label>
+        <input type="number" id="minPrice" step="0.01" oninput="render()">
+      </div>
+      <div>
+        <label for="maxPrice">Max Price</label>
+        <input type="number" id="maxPrice" step="0.01" oninput="render()">
+      </div>
+      <div>
+        <label for="minRating">Min Rating</label>
+        <input type="number" id="minRating" step="0.1" min="0" max="5" oninput="render()">
+      </div>
+      <div style="grid-column:1 / -1; margin-top:6px">
+        <button class="btn-secondary" onclick="clearFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="tableContainer"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
