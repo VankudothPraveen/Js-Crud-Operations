@@ -56,6 +56,18 @@ function render() {
         </tr>`).join('')}
       </tbody>
     </table>
+    <!-- Sort controls below the table with clear, descriptive names -->
+    <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <strong>Sort:</strong>
+      <button onclick="sortByField('name', true)">Sort by Name (A → Z)</button>
+      <button onclick="sortByField('name', false)">Sort by Name (Z → A)</button>
+      <button onclick="sortByField('price', true)">Sort by Price (Low → High)</button>
+      <button onclick="sortByField('price', false)">Sort by Price (High → Low)</button>
+      <button onclick="sortByField('category', true)">Sort by Category (A → Z)</button>
+      <button onclick="sortByField('category', false)">Sort by Category (Z → A)</button>
+      <button onclick="sortByField('rating', true)">Sort by Rating (Low → High)</button>
+      <button onclick="sortByField('rating', false)">Sort by Rating (High → Low)</button>
+    </div>
   `;
   container.innerHTML = tableHtml;
 }
@@ -78,6 +90,24 @@ function sortBy(column) {
       return asc ? x - y : y - x;
     }
     // string compare
+    return asc ? String(x).localeCompare(String(y)) : String(y).localeCompare(String(x));
+  });
+
+  render();
+}
+
+// explicit sort helper: sort by a specific column with given direction
+function sortByField(column, ascending) {
+  asc = !!ascending;
+  lastColumn = column;
+
+  products.sort((a, b) => {
+    let x = a[column];
+    let y = b[column];
+
+    if (column === "price" || column === "rating" || column === "id") {
+      return asc ? x - y : y - x;
+    }
     return asc ? String(x).localeCompare(String(y)) : String(y).localeCompare(String(x));
   });
 
